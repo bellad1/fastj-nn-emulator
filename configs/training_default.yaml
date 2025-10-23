@@ -1,0 +1,40 @@
+# Training configuration for Fast-J NN Emulator
+
+data:
+  output_dir: "training_data"
+  run_name: "default_training"
+  conditions_file: "run_conditions.json"
+  
+model:
+  type: "mlp"  # 'mlp' or 'resnet'
+  hidden_dims: [512, 256, 128, 64]
+  dropout: 0.2
+  activation: "relu"  # 'relu', 'leakyrelu', 'elu', 'gelu'
+  output_activation: "softplus"  # Use with log-scaled loss
+
+training:
+  batch_size: 32
+  learning_rate: 0.0001
+  max_epochs: 500
+  patience: 20  # Early stopping patience
+  
+loss:
+  use_log_scaled: true  # Recommended true
+  
+data_processing:
+  input_scaling: "standard"  # 'standard', 'minmax', or null
+  output_scaling: "log"      # 'log', 'standard', 'minmax', or null
+  train_ratio: 0.7
+  val_ratio: 0.15
+  # test_ratio is automatically 1 - train - val = 0.15
+
+optimizer:
+  use_scheduler: true
+  scheduler_patience: 5
+  scheduler_factor: 0.5
+
+output:
+  model_save_path: "fastj_model_best.pth"
+  scalers_save_path: "fastj_scalers.pkl"
+  save_training_history: true
+  save_predictions_plot: true

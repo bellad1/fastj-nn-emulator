@@ -1,0 +1,27 @@
+# Default configuration for Fast-J NN training data generation
+
+sampling:
+  method: 'lhs'              # 'lhs', 'random', or 'grid'
+  n_samples: 2000
+  random_seed: 42
+
+parameters:
+  aod_range: [0.02, 2.0]   # Aerosol optical depth at 550nm
+  ssa_range: [0.70, 1.00]  # Single scattering albedo
+  g_range: [0.50, 0.85]    # Asymmetry parameter
+  height_range: [500, 5000] # Aerosol layer height (meters)
+
+fastj:
+  executable_path: "/Users/adambell/Research/photochemistry/manuscript/NASA/src/fastJX"
+  
+output:
+  dir: "training_data"
+  run_name: "default_training"
+  checkpoint_file: "training_data/checkpoint.json"
+  flatten_method: "surface_only"  # 'surface_only', 'altitude_integrated', 'full_2d'
+  save_format: "numpy"            # 'numpy', 'zarr', or 'hdf5'
+  incremental_save: true
+  save_every: 50
+
+visualization:
+  enabled: true
